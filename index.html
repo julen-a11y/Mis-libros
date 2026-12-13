@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mis libros</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7a1f2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mis libros">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#15110f);--ink:light-dark(#221a17,#f1ebe6);--mut:light-dark(#6f625c,#b0a49d);--card:light-dark(#fff,#211b18);--line:light-dark(#e8e2dd,#3a312c);--ox:#7a1f2b;--oxd:light-dark(#7a1f2b,#5a141e);--tl:light-dark(#0f6b63,#4fc2b5);--tlbg:light-dark(#e3f3f1,#173431);--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.1;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+.top{background:var(--oxd);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,18px) 22px}
+.top h1{font-size:32px}.top p{margin:4px 0 0;opacity:.8;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:18px max(4vw,14px)}
+.sec{margin-bottom:26px}.sec h2{font-size:22px;margin-bottom:10px}
+.shelf{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;border-bottom:8px solid light-dark(#c9b8a8,#4a3a30);border-radius:2px;margin-bottom:10px}
+.shelf>*{scroll-snap-align:start;flex:none}
+.spine{width:118px;height:176px;border-radius:4px 8px 8px 4px;padding:12px 10px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.18);border:0;text-align:left;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.spine.img{padding:0}.spine.img img{width:100%;height:100%;object-fit:cover}
+.spine b{font-family:var(--serif);font-size:15px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.spine small{font-size:12px;opacity:.85}
+.empty{color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big{font-family:var(--serif);font-size:clamp(40px,12vw,52px);font-weight:700;line-height:1}
+.bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:var(--tl);border-radius:8px;transition:width .5s}
+.mut{color:var(--mut);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:8px 14px;min-height:40px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ox);border-color:var(--ox);color:#fff}
+.row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.mini{width:38px;height:56px;border-radius:2px 5px 5px 2px;flex:none;box-shadow:inset 3px 0 0 rgba(0,0,0,.2);object-fit:cover;background:var(--line)}
+.row .info{flex:1;cursor:pointer}.row h3{font-size:16px}.row p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.act{border:0;background:var(--tlbg);color:var(--tl);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;min-height:40px;white-space:nowrap}
+.stars{color:#c8891d;letter-spacing:1px}
+.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:10px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{display:block;font-size:22px;font-family:var(--serif)}.kpi span{font-size:12px;color:var(--mut)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:120px;margin:22px 0 4px}
+.months div{background:var(--tl);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.months div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
+.mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:11px;color:var(--mut);text-align:center}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs button{border:0;background:none;padding:10px 0 12px;font-size:12px;color:var(--mut);min-height:56px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.tabs button[aria-current=page]{color:light-dark(#7a1f2b,#ff9aa6);font-weight:600}
+.fab{position:fixed;right:max(18px,calc(50vw - 302px));bottom:calc(76px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:6}
+.fab button{background:var(--ox);color:#fff;border:0;border-radius:28px;padding:0 20px;height:54px;font-weight:600;box-shadow:0 8px 20px rgba(122,31,43,.35);display:flex;align-items:center;gap:8px}
+.fab button svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8}
+.fab .alt{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:10;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}.bar i{transition:none}}
+.panel h2{font-size:24px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+.f{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;min-height:46px}
+textarea.f{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ox);color:#fff;border-color:var(--ox)}
+.rate button{border:0;background:none;font-size:30px;color:var(--line);padding:0 4px;min-height:44px}.rate button.on{color:#c8891d}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;min-height:48px;padding:0 18px;font-weight:600;background:var(--ox);color:#fff;flex:1}
+.btn.sec2{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.ai{background:var(--tlbg);color:var(--tl)}
+.btn.del{background:none;color:#c0392b;flex:none}
+.edhead{display:flex;gap:14px;align-items:center}.edhead img{width:64px;height:96px;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.results .row{cursor:pointer}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;display:none;max-width:90vw;text-align:center}
+.view{display:none}.view.on{display:block}
+.warn{background:light-dark(#fff4e0,#3a2c12);border:1px solid light-dark(#f0d39a,#6b5320);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+/* scanner */
+#scanner{position:fixed;inset:0;background:#000;z-index:20;display:none;flex-direction:column}
+#scanner.on{display:flex}
+#scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame{position:absolute;left:8%;right:8%;top:50%;height:150px;transform:translateY(-50%);border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+.frame::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:#ff4d5e;animation:scan 1.6s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateY(-55px)}to{transform:translateY(55px)}}
+@media(prefers-reduced-motion:reduce){.frame::after{animation:none}}
+.sctop{position:relative;color:#fff;text-align:center;padding:calc(24px + env(safe-area-inset-top)) 20px 0;font-size:17px;font-weight:600;text-shadow:0 1px 4px #000}
+.scbot{position:absolute;left:0;right:0;bottom:0;padding:0 20px calc(28px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.scbot .btn{background:rgba(255,255,255,.92);color:#111}
+</style>
+</head>
+<body>
+<header class="top"><h1>Mis libros</h1><p id="sub">Tu diario de lectura</p></header>
+<main>
+ <div class="warn" id="backupWarn" hidden></div>
+ <section class="view on" id="v-inicio">
+  <div class="sec"><h2>Leyendo ahora</h2><div id="shelf"></div></div>
+  <div class="sec"><h2 id="goalTitle">Objetivo</h2><div id="goalCard"></div></div>
+  <div class="sec"><h2>Últimos terminados</h2><div id="recent"></div></div>
+ </section>
+ <section class="view" id="v-libros">
+  <input class="search" id="q" type="search" placeholder="Buscar por título, autor o ISBN" aria-label="Buscar">
+  <div class="chips" id="filters"></div>
+  <div id="list"></div>
+  <div class="btns"><button class="btn sec2" id="openImport">Importar desde mis notas</button></div>
+ </section>
+ <section class="view" id="v-anos"><div class="chips" id="years"></div><div id="yearBody"></div></section>
+ <section class="view" id="v-metas">
+  <div class="sec"><h2>Mis objetivos</h2><p class="mut">Pon una meta de libros y, si quieres, de páginas para cada año.</p><div id="goalsForm"></div></div>
+  <div class="sec"><h2>Copia de seguridad</h2>
+   <p class="mut">Tus libros se guardan solo en este móvil. Haz una copia de vez en cuando y guárdala en Archivos, Drive o mándatela por correo.</p>
+   <p class="mut" id="lastBk"></p>
+   <div class="btns"><button class="btn" id="exportBtn">Hacer copia de seguridad</button></div>
+   <div class="btns"><label class="btn sec2" style="display:flex;align-items:center;justify-content:center;margin:0;color:var(--ink);font-size:16px">Restaurar desde archivo<input type="file" id="restoreFile" accept=".json,application/json" hidden></label></div>
+   <div class="btns"><button class="btn sec2" id="pasteOpen">Pegar datos de la versión de Claude</button></div>
+   <div id="pasteBox" hidden><textarea class="f" id="pasteText" placeholder="Pega aquí lo que copiaste con «Copiar mis datos»"></textarea><div class="btns"><button class="btn" id="pasteGo">Añadir estos libros</button></div></div>
+  </div>
+ </section>
+</main>
+<div class="fab" id="fab"><button class="alt" id="add" aria-label="Añadir a mano">+ Añadir</button><button id="scanBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 8v8M10 8v8M12.5 8v8M15 8v8M17 8v8"/></svg>Escanear</button></div>
+<nav class="tabs" id="tabs"></nav>
+
+<div id="scanner" role="dialog" aria-label="Escáner">
+ <video id="vid" playsinline muted autoplay></video>
+ <div class="frame"></div>
+ <div class="sctop" id="scMsg">Apunta al código de barras del libro</div>
+ <div class="scbot"><button class="btn" id="scCancel">Cancelar</button><button class="btn" id="scManual">Escribir ISBN</button></div>
+</div>
+
+<div class="sheet" id="edSheet"><div class="panel" role="dialog" aria-modal="true" aria-labelledby="edT">
+ <div class="edhead"><img id="edCover" alt="" hidden><h2 id="edT">Añadir libro</h2></div>
+ <label for="fTitle">Título</label><input class="f" id="fTitle" autocomplete="off">
+ <label for="fAuthor">Autor</label><input class="f" id="fAuthor" autocomplete="off">
+ <div class="btns"><button class="btn ai" id="findBtn" type="button">Buscar datos y portada</button></div>
+ <div class="results" id="results"></div>
+ <label>Estado</label><div class="seg" id="fStatus"></div>
+ <div class="two"><div><label for="fPages">Páginas</label><input class="f" id="fPages" type="number" inputmode="numeric" min="0"></div>
+ <div><label for="fGenre">Género</label><input class="f" id="fGenre"></div></div>
+ <div class="two"><div><label for="fIsbn">ISBN</label><input class="f" id="fIsbn" inputmode="numeric" autocomplete="off"></div>
+ <div><label for="fFormat">Formato</label><select class="f" id="fFormat"><option>Papel</option><option>Ebook</option><option>Audiolibro</option></select></div></div>
+ <div class="two"><div><label for="fStart">Empecé</label><input class="f" id="fStart" type="date"></div>
+ <div><label for="fEnd">Terminé</label><input class="f" id="fEnd" type="date"></div></div>
+ <div id="yearOnly"><label for="fYear">Año leído (si no recuerdas la fecha)</label><input class="f" id="fYear" type="number" inputmode="numeric"></div>
+ <label>Valoración</label><div class="rate" id="fRate"></div>
+ <label for="fNotes">Notas</label><textarea class="f" id="fNotes" placeholder="Qué te pareció, citas, quién te lo recomendó…"></textarea>
+ <div class="btns"><button class="btn del" id="del" type="button" hidden>Eliminar</button><button class="btn sec2" id="cancel" type="button">Cancelar</button><button class="btn" id="save" type="button">Guardar</button></div>
+</div></div>
+
+<div class="sheet" id="imSheet"><div class="panel" role="dialog" aria-modal="true" aria-labelledby="imT">
+ <h2 id="imT">Importar desde tus notas</h2>
+ <p class="mut">Pega la lista de tus notas, un libro por línea, por ejemplo «Rayuela - Cortázar». Buscaré autor, páginas y portada de cada uno.</p>
+ <textarea class="f" id="imText" style="min-height:160px" placeholder="Rayuela - Julio Cortázar&#10;Patria, Fernando Aramburu&#10;El infinito en un junco"></textarea>
+ <label>Añadir como</label><div class="seg" id="imStatus"></div>
+ <div id="imYearBox"><label for="imYear">Año en que los leíste</label><input class="f" id="imYear" type="number" inputmode="numeric"></div>
+ <p class="note" id="imProg"></p>
+ <div class="btns"><button class="btn sec2" id="imCancel" type="button">Cancelar</button><button class="btn" id="imGo" type="button">Importar</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
