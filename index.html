@@ -84,6 +84,9 @@ textarea.f{min-height:90px;resize:vertical}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;display:none;max-width:90vw;text-align:center}
 .view{display:none}.view.on{display:block}
 .warn{background:light-dark(#fff4e0,#3a2c12);border:1px solid light-dark(#f0d39a,#6b5320);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.install{display:flex;gap:12px;align-items:center;background:var(--tlbg);border-radius:14px;padding:14px;margin-bottom:16px}
+.install>div{flex:1}.install b{font-family:var(--serif);font-size:18px}.install p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.install .btn{flex:none;background:var(--tl)}.install .x{border:0;background:none;font-size:18px;color:var(--mut);min-width:40px;min-height:44px}
 /* scanner */
 #scanner{position:fixed;inset:0;background:#000;z-index:20;display:none;flex-direction:column}
 #scanner.on{display:flex}
@@ -100,6 +103,7 @@ textarea.f{min-height:90px;resize:vertical}
 <body>
 <header class="top"><h1>Mis libros</h1><p id="sub">Tu diario de lectura</p></header>
 <main>
+ <div class="install" id="install" hidden><div><b>Instala Mis libros</b><p id="instTxt">Tenla en tu pantalla de inicio, a pantalla completa y sin conexión.</p></div><button class="btn" id="instBtn" hidden>Instalar</button><button class="x" id="instX" aria-label="Cerrar">✕</button></div>
  <div class="warn" id="backupWarn" hidden></div>
  <section class="view on" id="v-inicio">
   <div class="sec"><h2>Leyendo ahora</h2><div id="shelf"></div></div>

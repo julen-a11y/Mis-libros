@@ -212,5 +212,15 @@ render();
 
 /* lazy-load the barcode library (cached offline by the service worker) */
 {const s=document.createElement('script');s.src='zxing.min.js';s.async=true;document.head.appendChild(s)}
+/* install banner */
+{const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let dismissed=false;try{dismissed=localStorage.getItem('instX')==='1'}catch(e){}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let evt=null;
+ if(!standalone&&!dismissed){
+  if(ios){$('instTxt').textContent=/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?'Ábrela en Safari, pulsa Compartir y luego «Añadir a pantalla de inicio».':'Pulsa Compartir (el cuadrado con la flecha) y luego «Añadir a pantalla de inicio».';$('install').hidden=false}
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();evt=e;$('instTxt').textContent='Tenla en tu pantalla de inicio, a pantalla completa y sin conexión.';$('instBtn').hidden=false;$('install').hidden=false});
+  if(!ios&&/android/i.test(navigator.userAgent))setTimeout(()=>{if(!evt){$('instTxt').textContent='Pulsa el menú ⋮ del navegador y luego «Instalar app» o «Añadir a pantalla de inicio».';$('install').hidden=false}},2500)}
+ $('instBtn').onclick=async()=>{if(!evt)return;evt.prompt();const r=await evt.userChoice.catch(()=>({}));evt=null;if(r.outcome==='accepted')$('install').hidden=true};
+ $('instX').onclick=()=>{$('install').hidden=true;try{localStorage.setItem('instX','1')}catch(e){}};
+ window.addEventListener('appinstalled',()=>{$('install').hidden=true;toast('¡Instalada! Ya la tienes en tu pantalla de inicio')})}
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
